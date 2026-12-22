@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickFix Mobiles | Mobile Repair Shop</title>
+
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+/* GENERAL STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body-font);
+  background: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+}
+
+a {
+  text-decoration: none;
+}
+
+section {
+  padding: 80px 8%;
+  scroll-margin-top: 75px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--main-color);
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+/* SCROLL ANIMATION */
+.fade-in {
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time) ease,
+              transform var(--fade-time) ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADER SECTION */
+header {
+  background: var(--main-color);
+  color: white;
+  padding: 15px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #FCA5A5;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  font-size: 0.9rem;
+  transition: color var(--hover-time);
+}
+
+nav a:hover {
+  color: #FDBA74;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: 580px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--main-color), #2563EB);
+  color: white;
+  padding: 100px 8%;
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.hero-emoji {
+  font-size: 5rem;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 13px 28px;
+  border-radius: var(--corner);
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--hover-time),
+              background var(--hover-time);
+}
+
+.btn:hover {
+  background: #9A3412;
+  transform: translateY(-3px);
+}
+
+/* ABOUT SECTION */
+.about {
+  background: white;
+}
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-emoji {
+  font-size: 4rem;
+  margin-bottom: 15px;
+}
+
+.about-content p {
+  margin-bottom: 15px;
+}
+
+/* SERVICES SECTION */
+.services {
+  background: var(--background-color);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 18px;
+  border-radius: var(--corner);
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+  transition: transform var(--hover-time),
+              box-shadow var(--hover-time);
+}
+
+.service-card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 12px 25px rgba(0,0,0,0.13);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  color: var(--main-color);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* OPENING HOURS SECTION */
+.hours {
+  background: var(--main-color);
+  color: white;
+  text-align: center;
+}
+
+.hours .section-title {
+  color: white;
+}
+
+.hours-box {
+  max-width: 550px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--corner);
+}
+
+.hours-box p {
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+.open {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.closed {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+/* FAQ SECTION */
+.faq {
+  background: white;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.faq-item {
+  background: var(--background-color);
+  border-radius: var(--corner);
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--main-color);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.3rem;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 20px 20px;
+}
+
+/* CONTACT SECTION */
+.contact {
+  background: var(--background-color);
+  text-align: center;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: var(--corner);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.contact-box p {
+  margin: 15px 0;
+}
+
+/* FOOTER SECTION */
+footer {
+  background: var(--main-color);
+  color: white;
+  text-align: center;
+  padding: 25px 8%;
+}
+
+footer p {
+  font-size: 0.9rem;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: var(--main-color);
+    padding: 20px 8%;
+    gap: 15px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav a {
+    padding: 5px 0;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero-emoji {
+    font-size: 4rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-box {
+    padding: 25px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="logo">🔧 QuickFix <span>Mobiles</span></div>
+
+  <button class="menu-toggle" id="menuToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false">☰</button>
+
+  <nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#hours">Hours</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-content fade-in">
+    <div class="hero-emoji">📱🔧</div>
+    <h1>Your phone, fixed the same day</h1>
+    <p>
+      Quick and reliable mobile repair services
+      for students and families.
+    </p>
+    <a href="#services" class="btn">See Our Services</a>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about fade-in" id="about">
+  <div class="about-content">
+    <div class="about-emoji">🏪</div>
+    <h2 class="section-title">About QuickFix Mobiles</h2>
+    <p>
+      Welcome to QuickFix Mobiles! We are here to help
+      you with your mobile repair needs.
+    </p>
+    <p>
+      From screen replacement to battery changes,
+      charging port repairs and software updates,
+      explore our services and visit our shop.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services fade-in" id="services">
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-description">
+    Affordable mobile repair services for your everyday needs.
+  </p>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Screen Replacement</h3>
+      <p>Get your damaged phone screen replaced.</p>
+      <div class="price">Rs. 1500</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔋</div>
+      <h3>Battery Change</h3>
+      <p>Battery replacement for your mobile phone.</p>
+      <div class="price">Rs. 800</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔌</div>
+      <h3>Charging Port Repair</h3>
+      <p>Help with common charging port problems.</p>
+      <div class="price">Rs. 500</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Software Update</h3>
+      <p>Software update service for your device.</p>
+      <div class="price">Rs. 300</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OPENING HOURS SECTION -->
+<section class="hours fade-in" id="hours">
+  <h2 class="section-title">Opening Hours</h2>
+
+  <div class="hours-box">
+    <div style="font-size:3rem;">🕒</div>
+    <h3>We Are Open Every Day!</h3>
+    <p>Monday – Sunday</p>
+    <p><strong>10:00 AM – 8:00 PM</strong></p>
+
+    <div id="shopStatus" class="status">
+      Checking status...
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq fade-in" id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <p class="section-description">
+    Have questions? Find some helpful answers below.
+  </p>
+
+  <div class="faq-container">
+
+    <details class="faq-item">
+      <summary>What services does QuickFix Mobiles offer?</summary>
+      <div class="faq-answer">
+        We offer screen replacement, battery change,
+        charging port repair and software updates.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>What are your shop opening hours?</summary>
+      <div class="faq-answer">
+        We are open every day from 10:00 AM to 8:00 PM.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Where is your repair shop located?</summary>
+      <div class="faq-answer">
+        Add details here.
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact fade-in" id="contact">
+  <h2 class="section-title">Visit Our Shop</h2>
+  <p class="section-description">
+    Need help with your phone? Visit QuickFix Mobiles
+    during our opening hours.
+  </p>
+
+  <div class="contact-box">
+    <div style="font-size:3rem;">📍</div>
+    <h3>QuickFix Mobiles</h3>
+
+    <p>📌 <strong>Address:</strong> Add details here</p>
+    <p>📞 <strong>Phone:</strong> Add details here</p>
+    <p>🕒 <strong>Hours:</strong> 10 AM – 8 PM, Every Day</p>
+
+    <a href="#hours" class="btn">View Opening Hours</a>
+  </div>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p>🔧 <strong>QuickFix Mobiles</strong></p>
+  <p>Your phone, fixed the same day.</p>
+  <p>© <span id="year"></span> QuickFix Mobiles. All rights reserved.</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 20;
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navbar = document.getElementById("navbar");
+
+menuToggle.addEventListener("click", function () {
+  navbar.classList.toggle("active");
+
+  const isOpen = navbar.classList.contains("active");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+// CLOSE MENU AFTER CLICKING A LINK
+document.querySelectorAll("#navbar a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navbar.classList.remove("active");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+  link.addEventListener("click", function(event) {
+    const target = document.querySelector(
+      link.getAttribute("href")
+    );
+
+    if (target) {
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+});
+
+// SCROLL FADE ANIMATION
+const fadeElements = document.querySelectorAll(".fade-in");
+
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: FADE_START
+});
+
+fadeElements.forEach(function(element) {
+  observer.observe(element);
+});
+
+// OPEN / CLOSED STATUS
+function updateShopStatus() {
+  const now = new Date();
+  const currentHour = now.getHours();
+
+  const status = document.getElementById("shopStatus");
+
+  if (currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR) {
+    status.textContent = "🟢 Open Now";
+    status.className = "status open";
+  } else {
+    status.textContent = "🔴 Closed";
+    status.className = "status closed";
+  }
+}
+
+// UPDATE STATUS EVERY MINUTE
+updateShopStatus();
+setInterval(updateShopStatus, 60000);
+
+// AUTOMATIC COPYRIGHT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
